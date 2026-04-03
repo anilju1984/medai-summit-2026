@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — MED-AI Summit 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dash-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 1.2rem; }
+        .dash-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .timeline-item { display: flex; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--gray-100); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 0.4rem; flex-shrink: 0; }
+        .timeline-dot.pending { background: var(--gray-400); }
+        .timeline-dot.gold { background: var(--gold); }
+        .session-card { background: var(--gray-50); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+        .session-card .session-info h4 { font-size: 0.95rem; color: var(--primary); }
+        .session-card .session-info p { font-size: 0.82rem; color: var(--gray-600); }
+        .profile-header { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+        .profile-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; font-weight: 700; flex-shrink: 0; }
+        .profile-details h2 { font-size: 1.3rem; color: var(--primary); }
+        .profile-details p { font-size: 0.9rem; color: var(--gray-600); }
+        .notif-item { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--gray-100); font-size: 0.9rem; }
+        .notif-item:last-child { border-bottom: none; }
+        .notif-icon { font-size: 1.2rem; flex-shrink: 0; }
+        .notif-time { font-size: 0.78rem; color: var(--gray-400); }
+    </style>
+</head>
+<body>
+<nav class="topnav">
+    <a href="index.html" class="logo"><span class="logo-icon">🧠</span> MED-AI <span>SUMMIT</span></a>
+    <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+    <ul class="topnav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="submit-abstract.html">Submit Abstract</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1>Delegate Dashboard</h1>
+        <p>Your conference hub — everything in one place</p>
+    </div>
+
+    <!-- Not registered warning -->
+    <div class="container content-section" id="not-registered" class="hidden">
+        <div class="alert alert-warning">
+            <span class="alert-icon">⚠️</span>
+            <div>No registration found. <a href="register.html" style="color:inherit; font-weight:700;">Register first</a> or <button class="btn btn-sm btn-outline" onclick="loadFullDemo()" style="margin-left:0.5rem;">Load Full Demo</button></div>
+        </div>
+    </div>
+
+    <div class="container content-section" id="dashboard-content">
+        <!-- Profile Header -->
+        <div class="dash-card">
+            <div class="profile-header">
+                <div class="profile-avatar" id="dash-avatar">PS</div>
+                <div class="profile-details">
+                    <h2 id="dash-name">Dr. Priya Sharma</h2>
+                    <p id="dash-institution">VELS Medical College & Hospital</p>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.4rem; flex-wrap:wrap;">
+                        <span class="badge badge-success" id="dash-category">Faculty</span>
+                        <span class="badge badge-info" id="dash-regid">MEDAI-ABC123</span>
+                        <span class="badge badge-gold">Registered</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat-card">
+                    <div class="stat-num" id="countdown-el">83d</div>
+                    <div class="stat-label">Days to Go</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-num" id="dash-sessions">0/10</div>
+                    <div class="stat-label">Sessions Attended</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-num" id="dash-abstract-count">0</div>
+                    <div class="stat-label">Abstracts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="dash-cert-status">—</div>
+                    <div class="stat-label">Certificate</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- Left Column -->
+            <div>
+                <!-- QR Badge -->
+                <div class="dash-card text-center">
+                    <h3>🎫 Your Digital Badge</h3>
+                    <div class="qr-code" style="width:180px; height:180px;">
+                        <div class="qr-pattern" id="dash-qr" style="width:140px; height:140px;"></div>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--gray-600); margin-top:0.5rem;">Show this for session check-in</p>
+                    <p style="font-size:0.78rem; color:var(--gray-400);" id="dash-qr-id">MEDAI-ABC123</p>
+                    <button class="btn btn-sm btn-outline mt-1" onclick="window.print()">🖨️ Print Badge</button>
+                </div>
+
+                <!-- Abstract Status -->
+                <div class="dash-card">
+                    <h3>📝 Abstract Submission</h3>
+                    <div id="dash-abstract-none">
+                        <p class="text-muted text-sm">No abstracts submitted yet.</p>
+                        <a href="submit-abstract.html" class="btn btn-sm btn-primary mt-1">Submit Abstract</a>
+                    </div>
+                    <div id="dash-abstract-info" class="hidden">
+                        <div style="background:var(--gray-50); border-radius:var(--radius-sm); padding:1rem;">
+                            <div class="flex-between mb-1">
+                                <strong class="text-sm" id="dash-abs-id">ABS-0001</strong>
+                                <span class="badge badge-warning" id="dash-abs-status">Under Review</span>
+                            </div>
+                            <p style="font-size:0.92rem; font-weight:600; color:var(--primary);" id="dash-abs-title">—</p>
+                            <p class="text-sm text-muted" id="dash-abs-type">Oral Presentation</p>
+                            <p class="text-sm text-muted mt-1" id="dash-abs-date">Submitted: —</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="dash-card">
+                    <h3>🔔 Notifications</h3>
+                    <div class="notif-item">
+                        <span class="notif-icon">✅</span>
+                        <div>
+                            <div>Registration confirmed for MED-AI Summit 2026</div>
+                            <div class="notif-time">Just now</div>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <span class="notif-icon">📅</span>
+                        <div>
+                            <div>Abstract submission deadline: <strong>31 May 2026</strong></div>
+                            <div class="notif-time">Important</div>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <span class="notif-icon">🎤</span>
+                        <div>
+                            <div>International keynote speakers confirmed from Malaysia</div>
+                            <div class="notif-time">2 days ago</div>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <span class="notif-icon">🔬</span>
+                        <div>
+                            <div>Workshop seats filling fast — register before 15 April!</div>
+                            <div class="notif-time">5 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- My Schedule -->
+                <div class="dash-card">
+                    <h3>📅 My Schedule</h3>
+                    <div class="tabs" id="schedule-tabs">
+                        <button class="tab active" data-tab="sched-day0" onclick="switchTab('schedule-tabs','sched-day0')">25 June</button>
+                        <button class="tab" data-tab="sched-day1" onclick="switchTab('schedule-tabs','sched-day1')">26 June</button>
+                        <button class="tab" data-tab="sched-day2" onclick="switchTab('schedule-tabs','sched-day2')">27 June</button>
+                    </div>
+                    <div class="tab-panel active" id="sched-day0">
+                        <div class="session-card">
+                            <div class="session-info"><h4>Pre-Conference Workshop</h4><p>09:00 – 16:00 • Workshop Hall</p></div>
+                            <span class="badge badge-info">Workshop</span>
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="sched-day1">
+                        <div class="session-card">
+                            <div class="session-info"><h4>Oral Paper Sessions</h4><p>08:00 – 10:00 • Hall A</p></div>
+                            <span class="badge badge-info">Day 1</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Scientific Talk – I</h4><p>10:00 – 11:00 • Main Auditorium</p></div>
+                            <span class="badge badge-gold">Keynote</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Inaugural Ceremony</h4><p>11:00 – 12:00 • Main Auditorium</p></div>
+                            <span class="badge badge-success">Ceremony</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Velan Oration Lecture</h4><p>12:00 – 01:30 • Main Auditorium</p></div>
+                            <span class="badge badge-gold">Flagship</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Panel Discussion</h4><p>02:30 – 04:30 • Hall A</p></div>
+                            <span class="badge badge-info">Panel</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Banquet Dinner</h4><p>07:00 PM • Banquet Hall</p></div>
+                            <span class="badge badge-gold">Gala</span>
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="sched-day2">
+                        <div class="session-card">
+                            <div class="session-info"><h4>Award Winning Paper Session</h4><p>08:00 – 10:00 • Hall A</p></div>
+                            <span class="badge badge-gold">Awards</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Scientific Talk – II</h4><p>10:30 – 11:30 • Main Auditorium</p></div>
+                            <span class="badge badge-info">Talk</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Scientific Talk – III</h4><p>12:00 – 01:00 • Main Auditorium</p></div>
+                            <span class="badge badge-info">Talk</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Scientific Talk – IV</h4><p>02:00 – 03:00 • Main Auditorium</p></div>
+                            <span class="badge badge-info">Talk</span>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-info"><h4>Valedictory & Awards</h4><p>03:00 – 04:00 • Main Auditorium</p></div>
+                            <span class="badge badge-success">Closing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Progress -->
+                <div class="dash-card">
+                    <h3>📊 Attendance Progress</h3>
+                    <div class="flex-between mb-1">
+                        <span class="text-sm text-muted">Sessions attended</span>
+                        <span class="text-sm" style="font-weight:700;" id="att-progress-text">0 / 10</span>
+                    </div>
+                    <div class="progress-bar" style="height:12px; margin-bottom:1rem;">
+                        <div class="progress-fill" id="att-progress-bar" style="width:0%;"></div>
+                    </div>
+                    <div id="att-session-list" style="font-size:0.85rem;">
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Workshop (25 June)</span><span class="badge badge-danger" id="att-ws">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Oral Papers (26 June)</span><span class="badge badge-danger" id="att-s1">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Scientific Talk I</span><span class="badge badge-danger" id="att-s2">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Inaugural Ceremony</span><span class="badge badge-danger" id="att-s3">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Velan Oration</span><span class="badge badge-danger" id="att-s4">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Panel Discussion</span><span class="badge badge-danger" id="att-s5">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Award Papers (27 June)</span><span class="badge badge-danger" id="att-s6">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Scientific Talk II</span><span class="badge badge-danger" id="att-s7">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0; border-bottom:1px solid var(--gray-100);">
+                            <span>Scientific Talk III & IV</span><span class="badge badge-danger" id="att-s8">Pending</span>
+                        </div>
+                        <div class="flex-between" style="padding:0.3rem 0;">
+                            <span>Valedictory Ceremony</span><span class="badge badge-danger" id="att-s9">Pending</span>
+                        </div>
+                    </div>
+                    <a href="attendance.html" class="btn btn-sm btn-outline btn-block mt-2">Go to Check-In →</a>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dash-card">
+                    <h3>⚡ Quick Actions</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                        <a href="submit-abstract.html" class="btn btn-outline btn-sm btn-block">📝 Submit Abstract</a>
+                        <a href="attendance.html" class="btn btn-outline btn-sm btn-block">📍 Check In</a>
+                        <a href="certificate.html" class="btn btn-outline btn-sm btn-block">📜 Certificate</a>
+                        <button class="btn btn-outline btn-sm btn-block" onclick="window.print()">🖨️ Print Badge</button>
+                        <button class="btn btn-danger btn-sm btn-block" onclick="if(confirm('Reset all demo data?')){clearDemoData();location.reload()}" style="grid-column:span 2;">🗑️ Reset Demo Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer no-print">
+        <p>&copy; 2026 MED-AI Summit — VELS Medical College & Hospital | <a href="index.html">Home</a></p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+    function loadFullDemo() {
+        saveDemoData({
+            registered: true,
+            regId: generateRegId(),
+            name: 'Dr. Priya Sharma',
+            firstName: 'Priya',
+            lastName: 'Sharma',
+            email: 'priya.sharma@velsmedical.edu',
+            phone: '+91 98765 43210',
+            institution: 'VELS Medical College & Hospital',
+            designation: 'Assistant Professor',
+            category: 'Faculty',
+            events: ['Conference (26–27 June)', 'Workshop: ⚡ Electrical Storm — General Medicine'],
+            amount: '₹ 3,750',
+            txnId: 'TXN' + Date.now().toString().slice(-10),
+            regDate: new Date().toISOString(),
+            presenting: 'oral',
+            abstract: {
+                id: 'ABS-' + String(Math.floor(Math.random()*9000)+1000),
+                title: 'Deep Learning-Based Detection of Diabetic Retinopathy Using Fundus Images',
+                type: 'oral',
+                theme: 'AI-Driven Diagnostics',
+                authors: 'Dr. Priya Sharma, Dr. Arun Krishnan, Dr. Meena Raj',
+                status: 'accepted',
+                submittedAt: new Date('2026-04-01').toISOString()
+            },
+            attendance: { 'att-ws': true, 'att-s1': true, 'att-s2': true, 'att-s3': true }
+        });
+        location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const data = getDemoData();
+
+        if (!data.registered) {
+            document.getElementById('not-registered').classList.remove('hidden');
+            document.getElementById('dashboard-content').style.opacity = '0.3';
+            document.getElementById('dashboard-content').style.pointerEvents = 'none';
+            return;
+        }
+
+        document.getElementById('not-registered').classList.add('hidden');
+
+        // Profile
+        const initials = (data.firstName?.[0] || '') + (data.lastName?.[0] || '');
+        document.getElementById('dash-avatar').textContent = initials || '??';
+        document.getElementById('dash-name').textContent = data.name || 'Delegate';
+        document.getElementById('dash-institution').textContent = data.institution || '';
+        document.getElementById('dash-category').textContent = data.category || 'Delegate';
+        document.getElementById('dash-regid').textContent = data.regId || '';
+        document.getElementById('dash-qr-id').textContent = data.regId || '';
+
+        // QR
+        generateQRPattern(document.getElementById('dash-qr'), data.regId || 'DEMO');
+
+        // Countdown
+        startCountdown('2026-06-25', 'countdown-el');
+
+        // Abstract
+        if (data.abstract) {
+            document.getElementById('dash-abstract-none').classList.add('hidden');
+            document.getElementById('dash-abstract-info').classList.remove('hidden');
+            document.getElementById('dash-abs-id').textContent = data.abstract.id;
+            document.getElementById('dash-abs-title').textContent = data.abstract.title;
+            document.getElementById('dash-abs-type').textContent = data.abstract.type === 'oral' ? 'Oral Presentation' : 'E-Poster';
+            const absDate = new Date(data.abstract.submittedAt);
+            document.getElementById('dash-abs-date').textContent = 'Submitted: ' + absDate.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+            const statusEl = document.getElementById('dash-abs-status');
+            if (data.abstract.status === 'accepted') {
+                statusEl.textContent = 'Accepted';
+                statusEl.className = 'badge badge-success';
+            } else if (data.abstract.status === 'rejected') {
+                statusEl.textContent = 'Not Selected';
+                statusEl.className = 'badge badge-danger';
+            }
+            document.getElementById('dash-abstract-count').textContent = '1';
+        }
+
+        // Attendance
+        const attKeys = ['att-ws','att-s1','att-s2','att-s3','att-s4','att-s5','att-s6','att-s7','att-s8','att-s9'];
+        let attended = 0;
+        attKeys.forEach(key => {
+            if (data.attendance && data.attendance[key]) {
+                attended++;
+                const el = document.getElementById(key);
+                if (el) { el.textContent = 'Present'; el.className = 'badge badge-success'; }
+            }
+        });
+        document.getElementById('dash-sessions').textContent = `${attended}/10`;
+        document.getElementById('att-progress-text').textContent = `${attended} / 10`;
+        document.getElementById('att-progress-bar').style.width = (attended / 10 * 100) + '%';
+
+        // Certificate
+        const certEl = document.getElementById('dash-cert-status');
+        if (attended >= 6) {
+            certEl.textContent = '✓';
+            certEl.style.color = 'var(--green)';
+        } else {
+            certEl.textContent = `${6-attended} more`;
+            certEl.style.fontSize = '1rem';
+        }
+    });
+</script>
+</body>
+</html>

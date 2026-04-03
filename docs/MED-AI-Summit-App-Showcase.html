@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MED-AI Summit 2026 — App Showcase</title>
+<style>
+:root{--primary:#0d1b4a;--primary-light:#1a237e;--accent:#00897b;--accent-light:#b2dfdb;--gold:#f9a825;--white:#fff;--gray-50:#f8f9fa;--gray-100:#e9ecef;--gray-200:#dee2e6;--gray-400:#adb5bd;--gray-600:#6c757d;--gray-800:#343a40;--gradient:linear-gradient(135deg,#0d1b4a 0%,#1a237e 50%,#00897b 100%);--shadow:0 4px 24px rgba(0,0,0,.1);--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--gray-800);line-height:1.6;background:var(--gray-50)}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(13,27,74,.97);backdrop-filter:blur(10px);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;box-shadow:0 2px 20px rgba(0,0,0,.2)}
+.nav .logo{color:#fff;font-weight:800;font-size:1.1rem;letter-spacing:.5px;display:flex;align-items:center;gap:.5rem}
+.nav .logo em{font-style:normal;color:var(--accent)}
+.nav-links{list-style:none;display:flex;gap:.3rem}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;padding:.35rem .7rem;border-radius:6px;transition:all .2s}
+.nav-links a:hover,.nav-links a.on{color:#fff;background:rgba(255,255,255,.12)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* SECTIONS */
+.sec{padding:4.5rem 1.5rem}
+.container{max-width:960px;margin:0 auto}
+.sec-title{text-align:center;margin-bottom:2.5rem}
+.sec-title h2{font-size:2rem;font-weight:800;color:var(--primary);margin-bottom:.3rem}
+.sec-title p{color:var(--gray-600);font-size:1rem;max-width:560px;margin:0 auto}
+.bar{width:50px;height:4px;background:var(--accent);border-radius:2px;margin:.6rem auto 0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--gradient);position:relative;overflow:hidden;padding:5rem 1.5rem 4rem}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.13);color:#fff;padding:.35rem 1.1rem;border-radius:50px;font-size:.82rem;font-weight:600;letter-spacing:1px;margin-bottom:1.2rem;border:1px solid rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.4rem}
+.hero h1 span{color:var(--accent-light)}
+.hero .tagline{font-size:1.4rem;color:var(--gold);font-weight:600;margin-bottom:.8rem}
+.hero .sub{font-size:1.05rem;color:rgba(255,255,255,.85);margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto}
+.hero-meta{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;font-size:.95rem;color:rgba(255,255,255,.9)}
+.cta{display:inline-block;padding:.75rem 2rem;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all .3s}
+.cta-accent{background:var(--accent);color:#fff}
+.cta-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.cta-gold{background:linear-gradient(135deg,#f9a825,#ff8f00);color:var(--primary)}
+
+/* PHONE MOCKUP */
+.phone{width:260px;height:520px;background:#111;border-radius:32px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);margin:0 auto;position:relative;overflow:hidden}
+.phone-screen{width:100%;height:100%;border-radius:24px;overflow:hidden;position:relative;background:var(--gray-50);display:flex;flex-direction:column}
+.phone-status{height:28px;background:var(--primary);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:.6rem;color:rgba(255,255,255,.7)}
+.phone-nav{height:44px;background:var(--primary);display:flex;align-items:center;padding:0 12px;gap:8px}
+.phone-nav .back{color:rgba(255,255,255,.7);font-size:1rem;cursor:default}
+.phone-nav .ptitle{color:#fff;font-size:.78rem;font-weight:600}
+.phone-body{flex:1;overflow-y:auto;padding:10px;font-size:.72rem;color:var(--gray-800)}
+.phone-body::-webkit-scrollbar{width:0}
+.phone-tab-bar{height:48px;background:#fff;border-top:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-around;font-size:.6rem;color:var(--gray-400)}
+.phone-tab-bar .tab-active{color:var(--accent);font-weight:700}
+
+/* MINI CARDS INSIDE PHONE */
+.m-card{background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:6px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid var(--gray-100)}
+.m-card h4{font-size:.72rem;color:var(--primary);margin-bottom:2px}
+.m-card p{font-size:.62rem;color:var(--gray-600);line-height:1.35}
+.m-badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:.55rem;font-weight:700}
+.m-badge-green{background:#e8f5e9;color:#2e7d32}
+.m-badge-gold{background:#fff8e1;color:#e65100}
+.m-badge-blue{background:#e3f2fd;color:#1565c0}
+.m-badge-teal{background:#e0f2f1;color:#00695c}
+.m-input{width:100%;border:1px solid var(--gray-200);border-radius:5px;padding:4px 7px;font-size:.62rem;margin-bottom:4px;background:var(--gray-50)}
+.m-btn{display:inline-block;padding:4px 12px;border-radius:5px;font-size:.6rem;font-weight:700;border:none;cursor:default}
+.m-btn-accent{background:var(--accent);color:#fff}
+.m-btn-gold{background:var(--gold);color:var(--primary)}
+.m-progress{height:5px;background:var(--gray-200);border-radius:3px;margin:4px 0;overflow:hidden}
+.m-progress-fill{height:100%;background:var(--accent);border-radius:3px}
+.m-stepper{display:flex;gap:2px;margin-bottom:6px}
+.m-step{flex:1;height:3px;border-radius:2px;background:var(--gray-200)}
+.m-step.done{background:var(--accent)}
+.m-step.current{background:var(--gold)}
+.m-avatar{width:32px;height:32px;border-radius:50%;background:var(--gradient);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.m-qr{width:48px;height:48px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:2px;background:#fff;border:1px solid var(--gray-200);border-radius:4px}
+.m-qr i{background:var(--primary);border-radius:1px}
+.m-cert{border:2px solid #c8a415;border-radius:8px;padding:10px;text-align:center;background:linear-gradient(135deg,#fffdf5,#fff8e1);position:relative}
+.m-cert h5{font-size:.65rem;color:var(--primary);font-weight:800;letter-spacing:.5px;margin-bottom:2px}
+.m-cert .cert-name{font-size:.85rem;color:var(--primary);font-weight:700;font-style:italic;margin:4px 0}
+.m-cert p{font-size:.55rem;color:var(--gray-600);line-height:1.3}
+
+/* JOURNEY */
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.journey-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .3s}
+.journey-card:hover{transform:translateY(-4px)}
+.journey-num{background:var(--gradient);color:#fff;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.journey-num .num{font-size:2rem;font-weight:900;line-height:1;opacity:.4}
+.journey-num .jtitle{font-size:1rem;font-weight:700}
+.journey-num .jsub{font-size:.78rem;opacity:.8}
+.journey-body{padding:1.2rem 1.5rem}
+.journey-body ul{list-style:none;font-size:.9rem}
+.journey-body ul li{padding:.25rem 0;display:flex;align-items:flex-start;gap:.5rem}
+.journey-body ul li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.feat{background:#fff;padding:1.5rem;border-radius:var(--radius);text-align:center;box-shadow:var(--shadow)}
+.feat .icon{font-size:2rem;margin-bottom:.5rem}
+.feat h4{color:var(--primary);font-size:.95rem;margin-bottom:.2rem}
+.feat p{font-size:.82rem;color:var(--gray-600)}
+
+/* SCREENS GALLERY */
+.screens{display:flex;gap:2rem;overflow-x:auto;padding:1rem 0 2rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.screens::-webkit-scrollbar{height:6px}
+.screens::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.screen-item{flex:0 0 auto;scroll-snap-align:start;text-align:center}
+.screen-label{font-size:.85rem;font-weight:700;color:var(--primary);margin-top:.8rem}
+.screen-desc{font-size:.78rem;color:var(--gray-600);max-width:260px}
+
+/* TECH */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.tech-card{background:#fff;padding:1.2rem;border-radius:var(--radius);border-left:4px solid var(--accent);box-shadow:var(--shadow)}
+.tech-card h4{font-size:.9rem;color:var(--primary);margin-bottom:.2rem}
+.tech-card p{font-size:.8rem;color:var(--gray-600)}
+
+/* CTA BANNER */
+.cta-banner{background:var(--gradient);padding:4rem 1.5rem;text-align:center;color:#fff}
+.cta-banner h2{font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.cta-banner p{font-size:1.05rem;opacity:.85;margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto}
+
+/* FOOTER */
+.foot{background:var(--primary);color:rgba(255,255,255,.7);text-align:center;padding:1.5rem;font-size:.82rem}
+
+/* PRINT */
+@media print{.nav{display:none}.hero{min-height:auto;padding:3rem 1rem}.sec{padding:2rem 1rem;break-inside:avoid}.phone{box-shadow:none;border:1px solid #ccc}}
+
+/* ANIMATIONS */
+.fade{opacity:0;transform:translateY(25px);transition:all .5s ease-out}
+.fade.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:600px){.hero h1{font-size:2rem}.sec{padding:3rem 1rem}.screens{gap:1.2rem}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+    <div class="logo">🧠 MED-AI <em>SUMMIT</em> 2026</div>
+    <ul class="nav-links">
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tech">Tech</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:56px">
+    <div class="hero-inner">
+        <div class="hero-badge">APP SHOWCASE — CHAIRPERSON PREVIEW</div>
+        <h1>MED-AI <span>Summit</span> 2026</h1>
+        <div class="tagline">Innovation to Impact</div>
+        <p class="sub">A complete conference companion app — from registration to certificate. Here's what we're building.</p>
+        <div class="hero-meta">
+            <span>📅 25–27 June 2026</span>
+            <span>📍 VELS Medical College, Chennai</span>
+        </div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+            <a href="#screens" class="cta cta-accent">View App Screens ↓</a>
+            <a href="#journey" class="cta cta-outline">Delegate Journey ↓</a>
+        </div>
+    </div>
+</section>
+
+<!-- JOURNEY OVERVIEW -->
+<section class="sec" id="journey">
+    <div class="container">
+        <div class="sec-title fade">
+            <h2>End-to-End Delegate Journey</h2>
+            <p>The app covers every touchpoint — from the moment a delegate registers to when they download their certificate</p>
+            <div class="bar"></div>
+        </div>
+        <div class="journey-grid">
+            <div class="journey-card fade">
+                <div class="journey-num"><div class="num">01</div><div><div class="jtitle">Registration</div><div class="jsub">Multi-step smart form</div></div></div>
+                <div class="journey-body"><ul>
+                    <li>Personal info, institution & designation</li>
+                    <li>Conference + workshop selection</li>
+                    <li>Auto fee calculation (Early Bird / Regular)</li>
+                    <li>Secure payment with QR & receipt</li>
+                    <li>Unique Registration ID generated</li>
+                </ul></div>
+            </div>
+            <div class="journey-card fade">
+                <div class="journey-num"><div class="num">02</div><div><div class="jtitle">Abstract Submission</div><div class="jsub">Structured scientific paper</div></div></div>
+                <div class="journey-body"><ul>
+                    <li>Oral / E-Poster selection</li>
+                    <li>Theme & track categorization</li>
+                    <li>Structured abstract (300-word limit)</li>
+                    <li>Multi-author management</li>
+                    <li>Status tracking & notifications</li>
+                </ul></div>
+            </div>
+            <div class="journey-card fade">
+                <div class="journey-num"><div class="num">03</div><div><div class="jtitle">Delegate Dashboard</div><div class="jsub">Personal conference hub</div></div></div>
+                <div class="journey-body"><ul>
+                    <li>Profile with QR badge</li>
+                    <li>3-day schedule with session details</li>
+                    <li>Countdown timer to conference</li>
+                    <li>Abstract status tracker</li>
+                    <li>Real-time push notifications</li>
+                </ul></div>
+            </div>
+            <div class="journey-card fade">
+                <div class="journey-num"><div class="num">04</div><div><div class="jtitle">Attendance</div><div class="jsub">QR check-in & tracking</div></div></div>
+                <div class="journey-body"><ul>
+                    <li>QR-based session check-in</li>
+                    <li>10 trackable sessions across 3 days</li>
+                    <li>Admin scanner for organizers</li>
+                    <li>Live attendance progress</li>
+                    <li>Certificate eligibility indicator</li>
+                </ul></div>
+            </div>
+            <div class="journey-card fade">
+                <div class="journey-num"><div class="num">05</div><div><div class="jtitle">Certificates</div><div class="jsub">Digital & printable</div></div></div>
+                <div class="journey-body"><ul>
+                    <li>Participation certificate (≥6 sessions)</li>
+                    <li>Presentation certificate (oral/poster)</li>
+                    <li>Workshop completion certificate</li>
+                    <li>QR verification code</li>
+                    <li>Print & PDF download</li>
+                </ul></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PHONE SCREEN GALLERY -->
+<section class="sec" id="screens" style="background:#fff">
+    <div class="container">
+        <div class="sec-title fade">
+            <h2>App Screen Previews</h2>
+            <p>Scroll horizontally to see each screen of the app ←→</p>
+            <div class="bar"></div>
+        </div>
+        <div class="screens fade">
+
+            <!-- SCREEN 1: Registration -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>9:41</span><span>🔋 85%</span></div>
+                        <div class="phone-nav"><span class="back">←</span><span class="ptitle">Registration</span></div>
+                        <div class="phone-body">
+                            <div class="m-stepper"><div class="m-step done"></div><div class="m-step done"></div><div class="m-step current"></div><div class="m-step"></div></div>
+                            <p style="font-size:.6rem;color:var(--gray-400);margin-bottom:6px">Step 3 of 4 — Payment</p>
+                            <div class="m-card">
+                                <h4>Fee Summary</h4>
+                                <div style="display:flex;justify-content:space-between;font-size:.62rem;margin-top:4px"><span>Conference (Faculty)</span><span style="font-weight:700;color:var(--accent)">₹ 2,250</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:.62rem"><span>Workshop: Electrical Storm</span><span style="font-weight:700;color:var(--accent)">₹ 1,500</span></div>
+                                <hr style="border:none;border-top:1px dashed var(--gray-200);margin:4px 0">
+                                <div style="display:flex;justify-content:space-between;font-size:.7rem;font-weight:800"><span>Total</span><span style="color:var(--accent)">₹ 3,750</span></div>
+                                <div style="margin-top:4px"><span class="m-badge m-badge-green">Early Bird Applied</span></div>
+                            </div>
+                            <div class="m-card" style="text-align:center">
+                                <h4>Scan to Pay</h4>
+                                <div class="m-qr" style="margin:4px auto" id="qr1"></div>
+                                <p style="font-size:.55rem;margin-top:3px">UPI / Online Bank Transfer</p>
+                            </div>
+                            <div style="text-align:center;margin-top:6px"><span class="m-btn m-btn-accent">Confirm Payment ✓</span></div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span class="tab-active">📝 Register</span><span>📄 Abstract</span><span>📊 Dashboard</span><span>🏆 Cert</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Registration</div>
+                <div class="screen-desc">4-step form with auto fee calculation & payment</div>
+            </div>
+
+            <!-- SCREEN 2: Abstract -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>9:42</span><span>🔋 84%</span></div>
+                        <div class="phone-nav"><span class="back">←</span><span class="ptitle">Submit Abstract</span></div>
+                        <div class="phone-body">
+                            <div class="m-stepper"><div class="m-step done"></div><div class="m-step current"></div><div class="m-step"></div><div class="m-step"></div></div>
+                            <p style="font-size:.6rem;color:var(--gray-400);margin-bottom:6px">Step 2 of 4 — Abstract Content</p>
+                            <div class="m-card">
+                                <h4>Title</h4>
+                                <div class="m-input" style="font-weight:600">Deep Learning-Based Detection of Diabetic Retinopathy</div>
+                            </div>
+                            <div class="m-card">
+                                <h4>Abstract <span class="m-badge m-badge-teal">218 / 300 words</span></h4>
+                                <div class="m-progress"><div class="m-progress-fill" style="width:73%"></div></div>
+                                <p style="margin-top:4px"><strong>Introduction:</strong> Diabetic retinopathy is a leading cause of blindness…</p>
+                                <p><strong>Methods:</strong> We trained a CNN on 12,000 fundus images…</p>
+                                <p><strong>Results:</strong> AUC of 0.97 on external validation…</p>
+                            </div>
+                            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
+                                <span class="m-badge m-badge-blue">AI Diagnostics</span>
+                                <span class="m-badge m-badge-green">Oral</span>
+                            </div>
+                            <div style="text-align:center;margin-top:8px"><span class="m-btn m-btn-accent">Next: Review →</span></div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span>📝 Register</span><span class="tab-active">📄 Abstract</span><span>📊 Dashboard</span><span>🏆 Cert</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Abstract Submission</div>
+                <div class="screen-desc">Structured abstract with word counter & review</div>
+            </div>
+
+            <!-- SCREEN 3: Dashboard -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>9:43</span><span>🔋 83%</span></div>
+                        <div class="phone-nav"><span class="back">←</span><span class="ptitle">Dashboard</span></div>
+                        <div class="phone-body">
+                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                                <div class="m-avatar">PS</div>
+                                <div><div style="font-size:.75rem;font-weight:700;color:var(--primary)">Dr. Priya Sharma</div><div style="font-size:.58rem;color:var(--gray-600)">MEDAI-7283 • Faculty</div></div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px">
+                                <div class="m-card" style="text-align:center;padding:6px"><div style="font-size:1rem;font-weight:800;color:var(--accent)">83</div><div style="font-size:.5rem;color:var(--gray-400)">DAYS TO GO</div></div>
+                                <div class="m-card" style="text-align:center;padding:6px"><div style="font-size:1rem;font-weight:800;color:var(--gold)">8/10</div><div style="font-size:.5rem;color:var(--gray-400)">SESSIONS</div></div>
+                            </div>
+                            <div class="m-card">
+                                <h4>🎯 My QR Badge</h4>
+                                <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                                    <div class="m-qr" id="qr2"></div>
+                                    <div><p style="font-weight:600;font-size:.65rem">Scan for check-in</p><p style="font-size:.55rem">Show at each session</p></div>
+                                </div>
+                            </div>
+                            <div class="m-card">
+                                <h4>📅 Today's Schedule</h4>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px">
+                                    <div><p style="font-weight:600;font-size:.62rem">Velan Oration Lecture</p><p style="font-size:.55rem;color:var(--gray-400)">12:00 – 1:30 PM</p></div>
+                                    <span class="m-badge m-badge-gold">FLAGSHIP</span>
+                                </div>
+                            </div>
+                            <div class="m-card">
+                                <h4>📄 Abstract Status</h4>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px">
+                                    <p style="font-size:.62rem">ABS-2761</p>
+                                    <span class="m-badge m-badge-green">Accepted ✓</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span>📝 Register</span><span>📄 Abstract</span><span class="tab-active">📊 Dashboard</span><span>🏆 Cert</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Delegate Dashboard</div>
+                <div class="screen-desc">QR badge, schedule, stats & notifications</div>
+            </div>
+
+            <!-- SCREEN 4: Attendance -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>10:05</span><span>🔋 79%</span></div>
+                        <div class="phone-nav"><span class="back">←</span><span class="ptitle">Attendance</span></div>
+                        <div class="phone-body">
+                            <div class="m-card" style="background:linear-gradient(135deg,#e8f5e9,#fff);border:1px solid #a5d6a7">
+                                <div style="text-align:center">
+                                    <div style="font-size:1.4rem">✅</div>
+                                    <p style="font-weight:700;font-size:.72rem;color:#2e7d32">Checked In!</p>
+                                    <p style="font-size:.58rem;color:var(--gray-600)">Scientific Talk I — 10:05 AM</p>
+                                </div>
+                            </div>
+                            <div class="m-card">
+                                <h4>Attendance Progress</h4>
+                                <div class="m-progress" style="height:7px"><div class="m-progress-fill" style="width:80%;background:var(--accent)"></div></div>
+                                <div style="display:flex;justify-content:space-between;font-size:.58rem;color:var(--gray-600)"><span>8 of 10 sessions</span><span style="color:var(--accent);font-weight:700">80%</span></div>
+                            </div>
+                            <div class="m-card">
+                                <h4>Day 1 — 26 June</h4>
+                                <div style="font-size:.6rem">
+                                    <div style="display:flex;justify-content:space-between;padding:2px 0"><span>✅ Oral Paper Sessions</span><span style="color:var(--gray-400)">08:02</span></div>
+                                    <div style="display:flex;justify-content:space-between;padding:2px 0"><span>✅ Scientific Talk I</span><span style="color:var(--gray-400)">10:05</span></div>
+                                    <div style="display:flex;justify-content:space-between;padding:2px 0"><span>✅ Inaugural Ceremony</span><span style="color:var(--gray-400)">11:00</span></div>
+                                    <div style="display:flex;justify-content:space-between;padding:2px 0"><span>✅ Velan Oration</span><span style="color:var(--gray-400)">12:03</span></div>
+                                    <div style="display:flex;justify-content:space-between;padding:2px 0"><span>✅ Panel Discussion</span><span style="color:var(--gray-400)">14:32</span></div>
+                                </div>
+                            </div>
+                            <div class="m-card" style="border-left:3px solid var(--accent)">
+                                <p style="font-size:.6rem"><strong>🏆 Certificate Eligible!</strong> You've attended 8+ sessions</p>
+                            </div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span>📝 Register</span><span>📄 Abstract</span><span>📊 Dashboard</span><span class="tab-active">✅ Attend</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Attendance Tracking</div>
+                <div class="screen-desc">QR check-in with real-time session log</div>
+            </div>
+
+            <!-- SCREEN 5: Certificate -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>15:30</span><span>🔋 62%</span></div>
+                        <div class="phone-nav"><span class="back">←</span><span class="ptitle">Certificate</span></div>
+                        <div class="phone-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+                            <div class="m-cert" style="width:100%">
+                                <div style="font-size:1.2rem;margin-bottom:2px">🧠</div>
+                                <h5>CERTIFICATE OF PARTICIPATION</h5>
+                                <p style="font-size:.5rem;color:var(--gold);font-weight:600">MED-AI Summit 2026</p>
+                                <p style="font-size:.5rem;margin:3px 0">This is to certify that</p>
+                                <div class="cert-name">Dr. Priya Sharma</div>
+                                <p>has participated in MED-AI Summit 2026 — Innovation to Impact, held on 26–27 June 2026</p>
+                                <div style="margin-top:6px;display:flex;gap:3px;justify-content:center">
+                                    <span class="m-badge m-badge-green">Verified</span>
+                                    <span class="m-badge m-badge-blue">8/10 Sessions</span>
+                                    <span class="m-badge m-badge-gold">CME: 10</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-around;margin-top:8px;font-size:.45rem;color:var(--gray-400)">
+                                    <div>___________<br>Conference Chair</div>
+                                    <div>___________<br>Dean, VMCH</div>
+                                </div>
+                                <div class="m-qr" style="margin:6px auto;width:36px;height:36px;grid-template-columns:repeat(6,1fr)" id="qr3"></div>
+                                <p style="font-size:.45rem;color:var(--gray-400)">MEDAI-2026-PART-7283</p>
+                            </div>
+                            <div style="display:flex;gap:4px;margin-top:8px">
+                                <span class="m-btn m-btn-accent">🖨️ Print</span>
+                                <span class="m-btn m-btn-gold">📥 Download</span>
+                            </div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span>📝 Register</span><span>📄 Abstract</span><span>📊 Dashboard</span><span class="tab-active">🏆 Cert</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Certificate</div>
+                <div class="screen-desc">Printable & verifiable digital certificates</div>
+            </div>
+
+            <!-- SCREEN 6: Admin Scanner -->
+            <div class="screen-item">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>8:55</span><span>🔋 91%</span></div>
+                        <div class="phone-nav" style="background:#d32f2f"><span class="back">←</span><span class="ptitle">🔧 Admin Scanner</span></div>
+                        <div class="phone-body">
+                            <div class="m-card" style="background:#111;text-align:center;padding:20px 10px;border-radius:10px;border:2px solid var(--accent)">
+                                <div style="font-size:2rem;margin-bottom:4px">📷</div>
+                                <div style="color:#fff;font-size:.7rem;font-weight:600">QR Scanner Active</div>
+                                <div style="color:var(--accent);font-size:.55rem;margin-top:2px">Point camera at delegate badge</div>
+                                <div style="width:80%;height:2px;background:var(--accent);margin:8px auto;animation:none;border-radius:1px"></div>
+                            </div>
+                            <div class="m-card" style="border-left:3px solid #2e7d32">
+                                <div style="display:flex;align-items:center;gap:6px">
+                                    <span style="font-size:1rem">✅</span>
+                                    <div><p style="font-size:.65rem;font-weight:700;color:#2e7d32">Delegate Verified</p><p style="font-size:.55rem">Dr. Priya Sharma — MEDAI-7283</p></div>
+                                </div>
+                            </div>
+                            <div class="m-card">
+                                <h4>📊 Session Stats</h4>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px;font-size:.6rem;text-align:center">
+                                    <div style="background:var(--gray-50);padding:4px;border-radius:4px"><strong style="color:var(--accent);font-size:.8rem">247</strong><br>Checked In</div>
+                                    <div style="background:var(--gray-50);padding:4px;border-radius:4px"><strong style="color:var(--gold);font-size:.8rem">312</strong><br>Registered</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone-tab-bar">
+                            <span>📷 Scanner</span><span class="tab-active">📊 Stats</span><span>📋 Log</span><span>⚙️ Settings</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-label">Admin Scanner</div>
+                <div class="screen-desc">Organizer tool for QR-based check-in</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+    <div class="container">
+        <div class="sec-title fade">
+            <h2>Key Features</h2>
+            <p>What makes this app a complete conference solution</p>
+            <div class="bar"></div>
+        </div>
+        <div class="feat-grid fade">
+            <div class="feat"><div class="icon">📱</div><h4>Cross-Platform</h4><p>Android, iOS & Web from single Flutter codebase</p></div>
+            <div class="feat"><div class="icon">🔐</div><h4>Secure Auth</h4><p>OTP login, role-based access for delegates & admins</p></div>
+            <div class="feat"><div class="icon">📸</div><h4>QR Everywhere</h4><p>Badge, check-in, payment & certificate verification</p></div>
+            <div class="feat"><div class="icon">🔔</div><h4>Push Notifications</h4><p>Session reminders, abstract updates & announcements</p></div>
+            <div class="feat"><div class="icon">📊</div><h4>Admin Dashboard</h4><p>Real-time attendance analytics & delegate management</p></div>
+            <div class="feat"><div class="icon">🌐</div><h4>Works Offline</h4><p>Schedule & badge available without internet</p></div>
+            <div class="feat"><div class="icon">🖨️</div><h4>Print-Ready Certs</h4><p>PDF certificates with QR verification</p></div>
+            <div class="feat"><div class="icon">💳</div><h4>Integrated Payments</h4><p>UPI, cards & international payment support</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="sec" id="tech" style="background:#fff">
+    <div class="container">
+        <div class="sec-title fade">
+            <h2>Technology Stack</h2>
+            <p>Built with modern, scalable technologies</p>
+            <div class="bar"></div>
+        </div>
+        <div class="tech-grid fade">
+            <div class="tech-card"><h4>Flutter</h4><p>Cross-platform mobile & web framework by Google</p></div>
+            <div class="tech-card"><h4>Firebase</h4><p>Auth, Firestore DB, push notifications & analytics</p></div>
+            <div class="tech-card"><h4>QR/Barcode SDK</h4><p>Generation & scanning for badges and check-in</p></div>
+            <div class="tech-card"><h4>Cloud Functions</h4><p>Serverless backend for payments & certificate generation</p></div>
+            <div class="tech-card"><h4>PDF Engine</h4><p>On-device certificate rendering with signatures</p></div>
+            <div class="tech-card"><h4>Admin Panel</h4><p>Real-time dashboard for organizers & committee</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKSHOPS QUICK LIST -->
+<section class="sec">
+    <div class="container">
+        <div class="sec-title fade">
+            <h2>7 Pre-Conference Workshops</h2>
+            <p>25 June 2026 — Hands-on sessions managed through the app</p>
+            <div class="bar"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem" class="fade">
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>⚡ Electrical Storm</strong><br><span style="font-size:.85rem;color:var(--gray-600)">General Medicine</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>🔬 Bone Marrow</strong><br><span style="font-size:.85rem;color:var(--gray-600)">Pathology</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>🪡 Precision Stitching</strong><br><span style="font-size:.85rem;color:var(--gray-600)">General Surgery</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>👶 Nurture</strong><br><span style="font-size:.85rem;color:var(--gray-600)">Obstetrics & Gynaecology</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>🫁 POCUS / Ventilators</strong><br><span style="font-size:.85rem;color:var(--gray-600)">Anaesthesiology</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>👂 ENT Emergencies</strong><br><span style="font-size:.85rem;color:var(--gray-600)">Otorhinolaryngology</span></div>
+            <div style="background:#fff;border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)"><strong>🔍 Murder Mystery</strong><br><span style="font-size:.85rem;color:var(--gray-600)">Forensic Medicine</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+    <h2>Ready to Build This?</h2>
+    <p>One app. Every delegate. Every touchpoint. From registration to certificate.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <span class="cta cta-gold" style="font-size:1.05rem">Let's Start Development →</span>
+    </div>
+    <div style="margin-top:2rem;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:.9rem;opacity:.8">
+        <span>📱 Android + iOS + Web</span>
+        <span>⏱️ Flutter = Faster Delivery</span>
+        <span>🔒 Secure & Scalable</span>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="foot">
+    <p>MED-AI Summit 2026 — App Showcase | VELS Medical College & Hospital, Chennai</p>
+    <p style="font-size:.75rem;margin-top:.3rem;opacity:.6">This is a development preview. Shared for chairperson review only.</p>
+</div>
+
+<script>
+// QR pattern generator
+function fillQR(el,cols){if(!el)return;const n=cols||7;el.style.gridTemplateColumns=`repeat(${n},1fr)`;el.innerHTML='';for(let i=0;i<n*n;i++){const c=document.createElement('i');c.style.background=Math.random()>.45?'var(--primary)':'transparent';el.appendChild(c);}}
+fillQR(document.getElementById('qr1'),7);
+fillQR(document.getElementById('qr2'),7);
+fillQR(document.getElementById('qr3'),6);
+
+// Scroll fade-in
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

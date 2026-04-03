@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — MED-AI Summit 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- NAV -->
+<nav class="topnav">
+    <a href="index.html" class="logo"><span class="logo-icon">🧠</span> MED-AI <span>SUMMIT</span></a>
+    <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+    <ul class="topnav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+        <li><a href="submit-abstract.html">Submit Abstract</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrapper">
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Conference Registration</h1>
+        <p>Secure your spot at MED-AI Summit 2026</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Register</span></div>
+    </div>
+
+    <div class="container-sm content-section">
+        <!-- STEPPER -->
+        <div class="stepper no-print" id="reg-stepper">
+            <div class="step active" id="step-1"><span class="step-num">1</span> Personal</div>
+            <div class="step-line" id="step-line-2"></div>
+            <div class="step" id="step-2"><span class="step-num">2</span> Conference</div>
+            <div class="step-line" id="step-line-3"></div>
+            <div class="step" id="step-3"><span class="step-num">3</span> Payment</div>
+            <div class="step-line" id="step-line-4"></div>
+            <div class="step" id="step-4"><span class="step-num">4</span> Confirm</div>
+        </div>
+
+        <!-- STEP 1: Personal Info -->
+        <div class="form-section" id="section-1">
+            <div class="card">
+                <div class="card-header">
+                    <h2>👤 Personal Information</h2>
+                    <p>Enter your details as they should appear on the certificate</p>
+                </div>
+                <form id="form-personal" onsubmit="return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Title <span class="required">*</span></label>
+                            <select class="form-input form-select" id="reg-title" required>
+                                <option value="">Select...</option>
+                                <option>Dr.</option>
+                                <option>Prof.</option>
+                                <option>Mr.</option>
+                                <option>Ms.</option>
+                                <option>Mrs.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="reg-fname" required placeholder="e.g. Rajesh">
+                            <div class="form-error">First name is required</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="reg-lname" required placeholder="e.g. Kumar">
+                            <div class="form-error">Last name is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Designation</label>
+                            <input type="text" class="form-input" id="reg-designation" placeholder="e.g. Associate Professor">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Institution / Organization <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="reg-institution" required placeholder="e.g. VELS Medical College & Hospital">
+                        <div class="form-error">Institution is required</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="reg-email" required placeholder="you@example.com">
+                            <div class="form-error">Valid email is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone <span class="required">*</span></label>
+                            <input type="tel" class="form-input" id="reg-phone" required placeholder="+91 98765 43210">
+                            <div class="form-error">Valid phone number is required</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" id="reg-city" placeholder="e.g. Chennai">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Country <span class="required">*</span></label>
+                            <select class="form-input form-select" id="reg-country" required onchange="updateCountry()">
+                                <option value="">Select...</option>
+                                <option value="IN" selected>India</option>
+                                <option value="MY">Malaysia</option>
+                                <option value="US">United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AE">UAE</option>
+                                <option value="SG">Singapore</option>
+                                <option value="AU">Australia</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-2" style="text-align:right;">
+                        <button class="btn btn-primary" onclick="goToStep(2)">Continue to Conference Selection →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 2: Conference Selection -->
+        <div class="form-section hidden" id="section-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🎓 Conference Selection</h2>
+                    <p>Choose your registration category and events</p>
+                </div>
+                <form id="form-conference" onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label">Delegate Category <span class="required">*</span></label>
+                        <div class="form-radio-group">
+                            <label class="form-radio"><input type="radio" name="category" value="faculty" onchange="updateFees()" checked> Faculty</label>
+                            <label class="form-radio"><input type="radio" name="category" value="pg" onchange="updateFees()"> PG Student</label>
+                            <label class="form-radio"><input type="radio" name="category" value="international" onchange="updateFees()"> International / Industry</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Registration Type <span class="required">*</span></label>
+                        <div class="form-radio-group">
+                            <label class="form-radio"><input type="radio" name="regtype" value="earlybird" onchange="updateFees()" checked> Early Bird <span class="badge badge-success" style="margin-left:0.3rem">Save up to ₹500</span></label>
+                            <label class="form-radio"><input type="radio" name="regtype" value="regular" onchange="updateFees()"> Regular</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Events <span class="required">*</span></label>
+                        <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                            <label class="form-check">
+                                <input type="checkbox" id="evt-conference" checked onchange="updateFees()">
+                                <div>
+                                    <strong>Conference (26–27 June 2026)</strong><br>
+                                    <span class="text-sm text-muted">Scientific sessions, keynotes, panel discussion, banquet dinner</span>
+                                </div>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" id="evt-workshop" onchange="updateFees()">
+                                <div>
+                                    <strong>Pre-Conference Workshop (25 June 2026)</strong><br>
+                                    <span class="text-sm text-muted">Hands-on workshop — select specific workshop below</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden" id="workshop-select-group">
+                        <label class="form-label">Select Workshop</label>
+                        <select class="form-input form-select" id="reg-workshop">
+                            <option value="">Choose a workshop...</option>
+                            <option value="electrical-storm">⚡ Electrical Storm: Waves that Warn — General Medicine</option>
+                            <option value="bone-marrow">🔬 Life at the Core: Exploring Bone Marrow — Pathology</option>
+                            <option value="suturing">🪡 Precision in Every Stitch — General Surgery</option>
+                            <option value="nurture">👶 Nurture — Obstetrics & Gynaecology</option>
+                            <option value="pocus">🫁 POCUS / Basics of Ventilators — Anaesthesiology</option>
+                            <option value="ent">👂 ENT Emergencies Made Easy — Otorhinolaryngology</option>
+                            <option value="murder-mystery">🔍 Murder Mystery — Forensic Medicine</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Presenting a Paper?</label>
+                        <div class="form-radio-group">
+                            <label class="form-radio"><input type="radio" name="presenting" value="no" checked> No</label>
+                            <label class="form-radio"><input type="radio" name="presenting" value="oral"> Yes — Oral Presentation</label>
+                            <label class="form-radio"><input type="radio" name="presenting" value="poster"> Yes — E-Poster</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Special Requirements</label>
+                        <textarea class="form-input form-textarea" id="reg-special" rows="3" placeholder="Dietary restrictions, accessibility needs, etc."></textarea>
+                    </div>
+
+                    <!-- Fee Summary -->
+                    <div style="background:var(--gray-50); border-radius:var(--radius-sm); padding:1.2rem; margin-top:1rem;">
+                        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:0.8rem;">💰 Fee Summary</h3>
+                        <table style="width:100%; font-size:0.92rem;">
+                            <tr><td>Conference Fee</td><td style="text-align:right; font-weight:600;" id="fee-conference">₹ 2,250</td></tr>
+                            <tr id="fee-workshop-row" style="display:none;"><td>Workshop Fee</td><td style="text-align:right; font-weight:600;" id="fee-workshop">₹ 1,500</td></tr>
+                            <tr style="border-top:2px solid var(--gray-200);"><td><strong>Total</strong></td><td style="text-align:right; font-weight:800; color:var(--accent); font-size:1.1rem;" id="fee-total">₹ 2,250</td></tr>
+                        </table>
+                        <p class="text-sm text-muted mt-1">Includes: Conference kit, certificate, lunch & tea</p>
+                    </div>
+
+                    <div class="mt-2 flex-between">
+                        <button class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(3)">Continue to Payment →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 3: Payment -->
+        <div class="form-section hidden" id="section-3">
+            <div class="card">
+                <div class="card-header">
+                    <h2>💳 Payment</h2>
+                    <p>Complete your registration payment</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <span class="alert-icon">ℹ️</span>
+                    <div>This is a <strong>demo simulation</strong>. No actual payment will be processed. Click "Simulate Payment" to proceed.</div>
+                </div>
+
+                <div style="background:var(--gray-50); border-radius:var(--radius-sm); padding:1.5rem; text-align:center; margin-bottom:1.5rem;">
+                    <p class="text-sm text-muted">Amount to Pay</p>
+                    <div style="font-size:2.5rem; font-weight:800; color:var(--primary);" id="payment-amount">₹ 2,250</div>
+                    <p class="text-sm text-muted mt-1" id="payment-desc">Conference — Faculty — Early Bird</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <div class="form-radio-group">
+                        <label class="form-radio"><input type="radio" name="paymethod" value="upi" checked> UPI</label>
+                        <label class="form-radio"><input type="radio" name="paymethod" value="card"> Credit/Debit Card</label>
+                        <label class="form-radio"><input type="radio" name="paymethod" value="netbanking"> Net Banking</label>
+                        <label class="form-radio"><input type="radio" name="paymethod" value="intl"> International Wire</label>
+                    </div>
+                </div>
+
+                <!-- UPI Mock -->
+                <div style="border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:1.5rem; text-align:center;">
+                    <p style="font-weight:600; margin-bottom:1rem;">Scan QR to Pay or Enter UPI ID</p>
+                    <div class="qr-code" style="margin:1rem auto;">
+                        <div class="qr-pattern" id="payment-qr"></div>
+                    </div>
+                    <p class="text-sm text-muted">velsmedai@upi</p>
+                    <div class="mt-2" style="max-width:300px; margin:0 auto;">
+                        <input type="text" class="form-input" placeholder="your-upi@bank" style="text-align:center;">
+                    </div>
+                </div>
+
+                <div class="mt-2 flex-between">
+                    <button class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+                    <button class="btn btn-gold btn-lg" onclick="simulatePayment()" id="pay-btn">
+                        🔒 Simulate Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: Confirmation -->
+        <div class="form-section hidden" id="section-4">
+            <div class="card" style="text-align:center;">
+                <div style="font-size:4rem; margin-bottom:1rem;">✅</div>
+                <h2 style="color:var(--green); font-size:1.6rem; margin-bottom:0.5rem;">Registration Successful!</h2>
+                <p class="text-muted mb-3">Your registration for MED-AI Summit 2026 has been confirmed.</p>
+
+                <div style="background:var(--gray-50); border-radius:var(--radius); padding:1.5rem; max-width:450px; margin:0 auto 1.5rem; text-align:left;">
+                    <table style="width:100%; font-size:0.92rem;">
+                        <tr><td class="text-muted">Registration ID</td><td style="text-align:right;"><strong id="conf-regid">MEDAI-ABC123</strong></td></tr>
+                        <tr><td class="text-muted">Name</td><td style="text-align:right;" id="conf-name">Dr. Rajesh Kumar</td></tr>
+                        <tr><td class="text-muted">Category</td><td style="text-align:right;" id="conf-category">Faculty</td></tr>
+                        <tr><td class="text-muted">Events</td><td style="text-align:right;" id="conf-events">Conference</td></tr>
+                        <tr><td class="text-muted">Amount Paid</td><td style="text-align:right; color:var(--green); font-weight:700;" id="conf-amount">₹ 2,250</td></tr>
+                        <tr><td class="text-muted">Transaction ID</td><td style="text-align:right;" id="conf-txn">TXN2026061234</td></tr>
+                    </table>
+                </div>
+
+                <div class="qr-code">
+                    <div class="qr-pattern" id="conf-qr"></div>
+                </div>
+                <p class="text-sm text-muted mt-1">Your delegate QR code — use this for check-in</p>
+
+                <div class="btn-group mt-3" style="justify-content:center;">
+                    <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+                    <a href="submit-abstract.html" class="btn btn-outline">Submit Abstract</a>
+                    <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+                </div>
+
+                <div class="alert alert-info mt-3" style="text-align:left;">
+                    <span class="alert-icon">📧</span>
+                    <div>A confirmation email has been sent to <strong id="conf-email">you@example.com</strong> with your registration details and QR code.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer no-print">
+        <p>&copy; 2026 MED-AI Summit — VELS Medical College & Hospital | <a href="index.html">Home</a> | <a href="https://www.velsmedaicon.com">velsmedaicon.com</a></p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+    // Fee schedule
+    const fees = {
+        conference: {
+            faculty:       { earlybird: 2250, regular: 2750 },
+            pg:            { earlybird: 2000, regular: 2500 },
+            international: { earlybird: 50,   regular: 75 }
+        },
+        workshop: {
+            faculty:       { earlybird: 1500, regular: 2000 },
+            pg:            { earlybird: 1250, regular: 1750 },
+            international: { earlybird: 25,   regular: 30 }
+        }
+    };
+
+    let currentStep = 1;
+    let isInternational = false;
+
+    function updateCountry() {
+        const c = document.getElementById('reg-country').value;
+        isInternational = c !== 'IN';
+        // Auto-select international category if non-India
+        if (isInternational) {
+            document.querySelector('input[name="category"][value="international"]').checked = true;
+        }
+    }
+
+    function updateFees() {
+        const cat = document.querySelector('input[name="category"]:checked').value;
+        const type = document.querySelector('input[name="regtype"]:checked').value;
+        const wantConf = document.getElementById('evt-conference').checked;
+        const wantWorkshop = document.getElementById('evt-workshop').checked;
+        const isIntl = cat === 'international';
+        const fmt = isIntl ? formatUSD : formatINR;
+
+        const wsGroup = document.getElementById('workshop-select-group');
+        wsGroup.classList.toggle('hidden', !wantWorkshop);
+
+        let total = 0;
+        if (wantConf) {
+            const confFee = fees.conference[cat][type];
+            document.getElementById('fee-conference').textContent = fmt(confFee);
+            total += confFee;
+            document.getElementById('fee-conference').parentElement.style.display = '';
+        } else {
+            document.getElementById('fee-conference').parentElement.style.display = 'none';
+        }
+
+        const wsRow = document.getElementById('fee-workshop-row');
+        if (wantWorkshop) {
+            const wsFee = fees.workshop[cat][type];
+            document.getElementById('fee-workshop').textContent = fmt(wsFee);
+            total += wsFee;
+            wsRow.style.display = '';
+        } else {
+            wsRow.style.display = 'none';
+        }
+
+        document.getElementById('fee-total').textContent = fmt(total);
+    }
+
+    function goToStep(step) {
+        // Validate current step before proceeding
+        if (step > currentStep) {
+            if (currentStep === 1) {
+                const fields = ['reg-title','reg-fname','reg-lname','reg-institution','reg-email','reg-phone','reg-country'];
+                let valid = true;
+                fields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+                    else { el.classList.remove('error'); }
+                });
+                if (!valid) { showToast('Please fill all required fields', 'error'); return; }
+            }
+            if (currentStep === 2) {
+                if (!document.getElementById('evt-conference').checked && !document.getElementById('evt-workshop').checked) {
+                    showToast('Please select at least one event', 'error'); return;
+                }
+            }
+        }
+
+        currentStep = step;
+        updateStepper(step, 4);
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`section-${i}`).classList.toggle('hidden', i !== step);
+        }
+
+        if (step === 3) {
+            document.getElementById('payment-amount').textContent = document.getElementById('fee-total').textContent;
+            const cat = document.querySelector('input[name="category"]:checked').value;
+            const type = document.querySelector('input[name="regtype"]:checked').value;
+            const catLabel = cat === 'pg' ? 'PG Student' : cat === 'international' ? 'International' : 'Faculty';
+            const typeLabel = type === 'earlybird' ? 'Early Bird' : 'Regular';
+            let events = [];
+            if (document.getElementById('evt-conference').checked) events.push('Conference');
+            if (document.getElementById('evt-workshop').checked) events.push('Workshop');
+            document.getElementById('payment-desc').textContent = `${events.join(' + ')} — ${catLabel} — ${typeLabel}`;
+            generateQRPattern(document.getElementById('payment-qr'), 'PAY-MEDAI2026');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function simulatePayment() {
+        const btn = document.getElementById('pay-btn');
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Processing...';
+
+        setTimeout(() => {
+            const regId = generateRegId();
+            const txnId = 'TXN' + Date.now().toString().slice(-10);
+            const title = document.getElementById('reg-title').value;
+            const fname = document.getElementById('reg-fname').value;
+            const lname = document.getElementById('reg-lname').value;
+            const email = document.getElementById('reg-email').value;
+            const cat = document.querySelector('input[name="category"]:checked').value;
+            const catLabel = cat === 'pg' ? 'PG Student' : cat === 'international' ? 'International / Industry' : 'Faculty';
+            let events = [];
+            if (document.getElementById('evt-conference').checked) events.push('Conference (26–27 June)');
+            if (document.getElementById('evt-workshop').checked) {
+                const ws = document.getElementById('reg-workshop');
+                events.push('Workshop: ' + (ws.options[ws.selectedIndex]?.text || '25 June'));
+            }
+
+            // Populate confirmation
+            document.getElementById('conf-regid').textContent = regId;
+            document.getElementById('conf-name').textContent = `${title} ${fname} ${lname}`;
+            document.getElementById('conf-category').textContent = catLabel;
+            document.getElementById('conf-events').textContent = events.join(', ');
+            document.getElementById('conf-amount').textContent = document.getElementById('fee-total').textContent;
+            document.getElementById('conf-txn').textContent = txnId;
+            document.getElementById('conf-email').textContent = email;
+
+            // Save demo data
+            saveDemoData({
+                registered: true,
+                regId: regId,
+                name: `${title} ${fname} ${lname}`,
+                firstName: fname,
+                lastName: lname,
+                email: email,
+                phone: document.getElementById('reg-phone').value,
+                institution: document.getElementById('reg-institution').value,
+                designation: document.getElementById('reg-designation').value,
+                category: catLabel,
+                events: events,
+                amount: document.getElementById('fee-total').textContent,
+                txnId: txnId,
+                regDate: new Date().toISOString(),
+                presenting: document.querySelector('input[name="presenting"]:checked').value,
+                workshopId: document.getElementById('reg-workshop').value,
+                attendance: {}
+            });
+
+            generateQRPattern(document.getElementById('conf-qr'), regId);
+            goToStep(4);
+            showToast('Payment successful! Registration confirmed.');
+        }, 2000);
+    }
+
+    // Init
+    updateFees();
+    generateQRPattern(document.getElementById('payment-qr') || document.createElement('div'), 'PAY-MEDAI2026');
+</script>
+</body>
+</html>

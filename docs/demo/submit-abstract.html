@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Abstract — MED-AI Summit 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="topnav">
+    <a href="index.html" class="logo"><span class="logo-icon">🧠</span> MED-AI <span>SUMMIT</span></a>
+    <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+    <ul class="topnav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="submit-abstract.html" class="active">Submit Abstract</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1>Abstract Submission</h1>
+        <p>Submit your research for oral or e-poster presentation</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Submit Abstract</span></div>
+    </div>
+
+    <div class="container-sm content-section">
+
+        <!-- Check registration -->
+        <div id="reg-check" class="hidden">
+            <div class="alert alert-warning">
+                <span class="alert-icon">⚠️</span>
+                <div>You must <a href="register.html" style="color:inherit; font-weight:700;">register for the conference</a> before submitting an abstract. <br><small>(Demo: Click "Load Demo Data" below to simulate a registered user)</small></div>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn btn-outline btn-sm" onclick="loadDemoRegistration()">🔄 Load Demo Data</button>
+            </div>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper no-print" id="abs-stepper">
+            <div class="step active" id="step-1"><span class="step-num">1</span> Details</div>
+            <div class="step-line" id="step-line-2"></div>
+            <div class="step" id="step-2"><span class="step-num">2</span> Abstract</div>
+            <div class="step-line" id="step-line-3"></div>
+            <div class="step" id="step-3"><span class="step-num">3</span> Review</div>
+            <div class="step-line" id="step-line-4"></div>
+            <div class="step" id="step-4"><span class="step-num">4</span> Submitted</div>
+        </div>
+
+        <!-- Step 1: Paper Details -->
+        <div class="form-section" id="section-1">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📄 Paper Details</h2>
+                    <p>Basic information about your submission</p>
+                </div>
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label">Paper Title <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="abs-title" required placeholder="Enter the full title of your paper">
+                        <div class="form-hint">Make it concise, specific, and descriptive</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Presentation Type <span class="required">*</span></label>
+                        <div class="form-radio-group">
+                            <label class="form-radio"><input type="radio" name="abs-type" value="oral" checked> 📄 Oral Presentation <span class="badge badge-info" style="margin-left:0.3rem">8+2 min</span></label>
+                            <label class="form-radio"><input type="radio" name="abs-type" value="poster"> 🖼️ E-Poster</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Theme / Track <span class="required">*</span></label>
+                        <select class="form-input form-select" id="abs-theme" required>
+                            <option value="">Select theme...</option>
+                            <option>AI-Driven Diagnostics</option>
+                            <option>Digital Health Technologies</option>
+                            <option>Clinical Decision Support Systems</option>
+                            <option>Data-Driven Healthcare Innovation</option>
+                            <option>Future of Intelligent Healthcare</option>
+                            <option>Medical Education & AI</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Authors -->
+                    <div class="form-group">
+                        <label class="form-label">Authors <span class="required">*</span></label>
+                        <div id="authors-list">
+                            <div class="form-row mb-1 author-row">
+                                <input type="text" class="form-input" placeholder="Author name" id="author-1-name">
+                                <input type="text" class="form-input" placeholder="Affiliation" id="author-1-aff">
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm mt-1" onclick="addAuthor()">+ Add Author</button>
+                        <div class="form-hint">First author is the presenting author. Mark corresponding author with *</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Presenting Author Email <span class="required">*</span></label>
+                        <input type="email" class="form-input" id="abs-email" required placeholder="presenter@institution.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Keywords <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="abs-keywords" required placeholder="AI, diagnostics, deep learning (3–5 keywords)">
+                        <div class="form-hint">Separate keywords with commas (3–5 required)</div>
+                    </div>
+
+                    <div class="mt-2" style="text-align:right;">
+                        <button class="btn btn-primary" onclick="absGoToStep(2)">Continue to Abstract Content →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 2: Abstract Content -->
+        <div class="form-section hidden" id="section-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📝 Abstract Content</h2>
+                    <p>Structured abstract — Maximum 300 words</p>
+                </div>
+                <form onsubmit="return false;">
+                    <div class="alert alert-info">
+                        <span class="alert-icon">💡</span>
+                        <div>Use the structured format below. All sections are required. Total word count must not exceed <strong>300 words</strong>.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Background / Introduction <span class="required">*</span></label>
+                        <textarea class="form-input form-textarea" id="abs-background" required rows="3" placeholder="Provide context and rationale for your study..." oninput="updateWordCount()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Objectives <span class="required">*</span></label>
+                        <textarea class="form-input form-textarea" id="abs-objectives" required rows="2" placeholder="State the primary objective(s) of your study..." oninput="updateWordCount()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Methods <span class="required">*</span></label>
+                        <textarea class="form-input form-textarea" id="abs-methods" required rows="3" placeholder="Describe study design, population, tools, and analytical methods..." oninput="updateWordCount()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Results <span class="required">*</span></label>
+                        <textarea class="form-input form-textarea" id="abs-results" required rows="3" placeholder="Present key findings with relevant data..." oninput="updateWordCount()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Conclusion <span class="required">*</span></label>
+                        <textarea class="form-input form-textarea" id="abs-conclusion" required rows="2" placeholder="Summarize the implications and significance of your findings..." oninput="updateWordCount()"></textarea>
+                    </div>
+
+                    <!-- Word counter -->
+                    <div style="background:var(--gray-50); padding:0.8rem 1rem; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
+                        <span class="text-sm">Word Count: <strong id="word-count">0</strong> / 300</span>
+                        <div class="progress-bar" style="width:150px;">
+                            <div class="progress-fill" id="word-progress" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-2">
+                        <label class="form-label">Upload Supplementary File (optional)</label>
+                        <input type="file" class="form-input" accept=".pdf,.docx" id="abs-file">
+                        <div class="form-hint">PDF or DOCX, max 10 MB. For e-posters: PDF, A0 portrait, max 10 MB.</div>
+                    </div>
+
+                    <div class="mt-2 flex-between">
+                        <button class="btn btn-outline" onclick="absGoToStep(1)">← Back</button>
+                        <button class="btn btn-primary" onclick="absGoToStep(3)">Review Submission →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="form-section hidden" id="section-3">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🔍 Review Your Submission</h2>
+                    <p>Please verify all details before submitting</p>
+                </div>
+
+                <div style="background:var(--gray-50); border-radius:var(--radius-sm); padding:1.5rem; margin-bottom:1rem;">
+                    <h3 style="font-size:1.1rem; color:var(--primary); margin-bottom:1rem;" id="review-title">Paper Title</h3>
+                    <div class="grid-2" style="gap:0.8rem; font-size:0.92rem;">
+                        <div><span class="text-muted">Type:</span> <strong id="review-type">Oral</strong></div>
+                        <div><span class="text-muted">Theme:</span> <strong id="review-theme">AI Diagnostics</strong></div>
+                        <div><span class="text-muted">Authors:</span> <strong id="review-authors">—</strong></div>
+                        <div><span class="text-muted">Keywords:</span> <strong id="review-keywords">—</strong></div>
+                        <div><span class="text-muted">Email:</span> <strong id="review-email">—</strong></div>
+                        <div><span class="text-muted">Words:</span> <strong id="review-words">0</strong></div>
+                    </div>
+                </div>
+
+                <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:1.5rem; margin-bottom:1rem;">
+                    <h4 style="font-size:0.9rem; color:var(--gray-600); margin-bottom:0.5rem;">ABSTRACT PREVIEW</h4>
+                    <div id="review-abstract" style="font-size:0.92rem; line-height:1.7;"></div>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input type="checkbox" id="abs-confirm" required>
+                    <div class="text-sm">I confirm that this abstract represents <strong>original work</strong>, has not been previously published or submitted elsewhere, and the presenting author is registered for MED-AI Summit 2026.</div>
+                </div>
+
+                <div class="flex-between">
+                    <button class="btn btn-outline" onclick="absGoToStep(2)">← Edit</button>
+                    <button class="btn btn-primary btn-lg" onclick="submitAbstract()" id="submit-btn">📤 Submit Abstract</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="form-section hidden" id="section-4">
+            <div class="card text-center">
+                <div style="font-size:4rem; margin-bottom:1rem;">📨</div>
+                <h2 style="color:var(--green); font-size:1.5rem; margin-bottom:0.5rem;">Abstract Submitted Successfully!</h2>
+                <p class="text-muted mb-2">Your abstract has been received and is under review.</p>
+
+                <div style="background:var(--gray-50); border-radius:var(--radius); padding:1.5rem; max-width:450px; margin:0 auto 1.5rem; text-align:left;">
+                    <table style="width:100%; font-size:0.92rem;">
+                        <tr><td class="text-muted">Submission ID</td><td style="text-align:right;"><strong id="sub-id">ABS-0001</strong></td></tr>
+                        <tr><td class="text-muted">Paper Title</td><td style="text-align:right;" id="sub-title">—</td></tr>
+                        <tr><td class="text-muted">Type</td><td style="text-align:right;" id="sub-type">Oral</td></tr>
+                        <tr><td class="text-muted">Status</td><td style="text-align:right;"><span class="badge badge-warning">Under Review</span></td></tr>
+                        <tr><td class="text-muted">Submitted</td><td style="text-align:right;" id="sub-date">—</td></tr>
+                    </table>
+                </div>
+
+                <div class="alert alert-info" style="text-align:left; max-width:500px; margin:0 auto;">
+                    <span class="alert-icon">📅</span>
+                    <div>
+                        <strong>What's next?</strong><br>
+                        • You will receive an acknowledgment email<br>
+                        • Review results will be notified by <strong>7 June 2026</strong><br>
+                        • Track your submission status on the <a href="dashboard.html">Dashboard</a>
+                    </div>
+                </div>
+
+                <div class="btn-group mt-3" style="justify-content:center;">
+                    <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+                    <button class="btn btn-outline" onclick="resetAbstract()">Submit Another</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="site-footer no-print">
+        <p>&copy; 2026 MED-AI Summit — VELS Medical College & Hospital | <a href="index.html">Home</a></p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+    let absStep = 1;
+    let authorCount = 1;
+
+    // Check registration on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const data = getDemoData();
+        if (!data.registered) {
+            document.getElementById('reg-check').classList.remove('hidden');
+        }
+        if (data.email) {
+            document.getElementById('abs-email').value = data.email;
+        }
+        if (data.name) {
+            document.getElementById('author-1-name').value = data.name;
+        }
+        if (data.institution) {
+            document.getElementById('author-1-aff').value = data.institution;
+        }
+    });
+
+    function loadDemoRegistration() {
+        saveDemoData({
+            registered: true,
+            regId: generateRegId(),
+            name: 'Dr. Priya Sharma',
+            firstName: 'Priya',
+            lastName: 'Sharma',
+            email: 'priya.sharma@velsmedical.edu',
+            phone: '+91 98765 43210',
+            institution: 'VELS Medical College & Hospital',
+            designation: 'Assistant Professor',
+            category: 'Faculty',
+            events: ['Conference (26–27 June)'],
+            amount: '₹ 2,250',
+            txnId: 'TXN' + Date.now().toString().slice(-10),
+            regDate: new Date().toISOString(),
+            presenting: 'oral',
+            attendance: {}
+        });
+        document.getElementById('reg-check').classList.add('hidden');
+        document.getElementById('abs-email').value = 'priya.sharma@velsmedical.edu';
+        document.getElementById('author-1-name').value = 'Dr. Priya Sharma';
+        document.getElementById('author-1-aff').value = 'VELS Medical College & Hospital';
+        showToast('Demo registration loaded!');
+    }
+
+    function addAuthor() {
+        authorCount++;
+        const div = document.createElement('div');
+        div.className = 'form-row mb-1 author-row';
+        div.innerHTML = `
+            <input type="text" class="form-input" placeholder="Author name" id="author-${authorCount}-name">
+            <input type="text" class="form-input" placeholder="Affiliation" id="author-${authorCount}-aff">
+        `;
+        document.getElementById('authors-list').appendChild(div);
+    }
+
+    function updateWordCount() {
+        const fields = ['abs-background', 'abs-objectives', 'abs-methods', 'abs-results', 'abs-conclusion'];
+        let total = 0;
+        fields.forEach(id => {
+            const val = document.getElementById(id).value.trim();
+            if (val) total += val.split(/\s+/).length;
+        });
+        const el = document.getElementById('word-count');
+        el.textContent = total;
+        el.style.color = total > 300 ? 'var(--red)' : 'inherit';
+        const pct = Math.min((total / 300) * 100, 100);
+        const bar = document.getElementById('word-progress');
+        bar.style.width = pct + '%';
+        bar.style.background = total > 300 ? 'var(--red)' : 'var(--accent)';
+    }
+
+    function getAuthorsText() {
+        const authors = [];
+        for (let i = 1; i <= authorCount; i++) {
+            const name = document.getElementById(`author-${i}-name`)?.value?.trim();
+            if (name) authors.push(name);
+        }
+        return authors.join(', ') || '—';
+    }
+
+    function absGoToStep(step) {
+        if (step > absStep) {
+            if (absStep === 1) {
+                if (!document.getElementById('abs-title').value.trim() || !document.getElementById('abs-theme').value) {
+                    showToast('Please fill in all required fields', 'error'); return;
+                }
+            }
+            if (absStep === 2) {
+                const fields = ['abs-background','abs-objectives','abs-methods','abs-results','abs-conclusion'];
+                let empty = fields.some(id => !document.getElementById(id).value.trim());
+                if (empty) { showToast('Please complete all abstract sections', 'error'); return; }
+                const wc = parseInt(document.getElementById('word-count').textContent);
+                if (wc > 300) { showToast('Abstract exceeds 300 word limit', 'error'); return; }
+            }
+        }
+
+        absStep = step;
+        updateStepper(step, 4);
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`section-${i}`).classList.toggle('hidden', i !== step);
+        }
+
+        if (step === 3) populateReview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateReview() {
+        document.getElementById('review-title').textContent = document.getElementById('abs-title').value;
+        document.getElementById('review-type').textContent = document.querySelector('input[name="abs-type"]:checked').value === 'oral' ? 'Oral Presentation' : 'E-Poster';
+        document.getElementById('review-theme').textContent = document.getElementById('abs-theme').value;
+        document.getElementById('review-authors').textContent = getAuthorsText();
+        document.getElementById('review-keywords').textContent = document.getElementById('abs-keywords').value;
+        document.getElementById('review-email').textContent = document.getElementById('abs-email').value;
+        document.getElementById('review-words').textContent = document.getElementById('word-count').textContent;
+
+        const sections = [
+            { label: 'Background', id: 'abs-background' },
+            { label: 'Objectives', id: 'abs-objectives' },
+            { label: 'Methods', id: 'abs-methods' },
+            { label: 'Results', id: 'abs-results' },
+            { label: 'Conclusion', id: 'abs-conclusion' }
+        ];
+        let html = '';
+        sections.forEach(s => {
+            html += `<p><strong>${s.label}:</strong> ${document.getElementById(s.id).value}</p>`;
+        });
+        document.getElementById('review-abstract').innerHTML = html;
+    }
+
+    function submitAbstract() {
+        if (!document.getElementById('abs-confirm').checked) {
+            showToast('Please confirm the declaration', 'error'); return;
+        }
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Submitting...';
+
+        setTimeout(() => {
+            const subId = 'ABS-' + String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0');
+            const now = new Date();
+            document.getElementById('sub-id').textContent = subId;
+            document.getElementById('sub-title').textContent = document.getElementById('abs-title').value;
+            document.getElementById('sub-type').textContent = document.querySelector('input[name="abs-type"]:checked').value === 'oral' ? 'Oral Presentation' : 'E-Poster';
+            document.getElementById('sub-date').textContent = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            // Save to demo data
+            const data = getDemoData();
+            saveDemoData({
+                abstract: {
+                    id: subId,
+                    title: document.getElementById('abs-title').value,
+                    type: document.querySelector('input[name="abs-type"]:checked').value,
+                    theme: document.getElementById('abs-theme').value,
+                    authors: getAuthorsText(),
+                    status: 'under-review',
+                    submittedAt: now.toISOString()
+                }
+            });
+
+            absGoToStep(4);
+            showToast('Abstract submitted successfully!');
+        }, 2000);
+    }
+
+    function resetAbstract() {
+        absStep = 1;
+        updateStepper(1, 4);
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`section-${i}`).classList.toggle('hidden', i !== 1);
+        }
+        document.getElementById('abs-title').value = '';
+        document.getElementById('abs-theme').value = '';
+        ['abs-background','abs-objectives','abs-methods','abs-results','abs-conclusion'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('abs-keywords').value = '';
+        document.getElementById('abs-confirm').checked = false;
+        updateWordCount();
+    }
+</script>
+</body>
+</html>

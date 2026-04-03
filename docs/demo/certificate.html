@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate — MED-AI Summit 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @media print {
+            body { background: white; margin: 0; }
+            .page-wrapper { padding: 0; }
+            .page-header, .topnav, .site-footer, .no-print { display: none !important; }
+            .certificate-frame { border: 3px solid #c8a415; box-shadow: none; margin: 0; max-width: 100%; }
+            .cert-container { padding: 0; }
+        }
+        .cert-container { padding: 2rem 0; }
+        .cert-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .cert-type-card {
+            background: var(--white); border: 2px solid var(--gray-200); border-radius: var(--radius);
+            padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s;
+        }
+        .cert-type-card:hover { border-color: var(--accent); }
+        .cert-type-card.active { border-color: var(--accent); background: rgba(0,137,123,0.04); box-shadow: 0 0 0 3px rgba(0,137,123,0.1); }
+        .cert-type-card .cert-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .cert-type-card h4 { color: var(--primary); font-size: 1rem; }
+        .cert-type-card p { font-size: 0.82rem; color: var(--gray-600); }
+        .cert-ornament { position: absolute; opacity: 0.06; font-size: 12rem; z-index: 0; }
+        .cert-ornament.top-left { top: -20px; left: -20px; }
+        .cert-ornament.bottom-right { bottom: -20px; right: -20px; }
+    </style>
+</head>
+<body>
+<nav class="topnav no-print">
+    <a href="index.html" class="logo"><span class="logo-icon">🧠</span> MED-AI <span>SUMMIT</span></a>
+    <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+    <ul class="topnav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="submit-abstract.html">Submit Abstract</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="certificate.html" class="active">Certificate</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-header no-print">
+        <h1>Certificates</h1>
+        <p>Download your participation and presentation certificates</p>
+    </div>
+
+    <div class="container cert-container">
+
+        <!-- Eligibility Check -->
+        <div class="no-print" id="cert-eligibility-banner">
+            <div class="alert alert-warning" id="not-eligible" style="display:none;">
+                <span class="alert-icon">⚠️</span>
+                <div>You need to attend at least <strong>6 sessions</strong> to be eligible for the participation certificate.
+                    <a href="attendance.html">Track Attendance →</a>
+                    <br><small>Demo: <button class="btn btn-sm btn-outline" onclick="loadFullDemoForCert()" style="margin-top:0.3rem;">Load demo with 8 sessions attended</button></small>
+                </div>
+            </div>
+            <div class="alert alert-success" id="is-eligible" style="display:none;">
+                <span class="alert-icon">🎉</span>
+                <div>Congratulations! You are eligible for certificates. Select a certificate type below.</div>
+            </div>
+        </div>
+
+        <!-- Certificate Type Selector -->
+        <div class="cert-type-grid no-print">
+            <div class="cert-type-card active" id="type-participation" onclick="selectCertType('participation')">
+                <div class="cert-icon">📜</div>
+                <h4>Participation</h4>
+                <p>Conference attendance certificate</p>
+            </div>
+            <div class="cert-type-card" id="type-presentation" onclick="selectCertType('presentation')">
+                <div class="cert-icon">🎤</div>
+                <h4>Presentation</h4>
+                <p>Oral / Poster presenter certificate</p>
+            </div>
+            <div class="cert-type-card" id="type-workshop" onclick="selectCertType('workshop')">
+                <div class="cert-icon">🔬</div>
+                <h4>Workshop</h4>
+                <p>Pre-conference workshop certificate</p>
+            </div>
+        </div>
+
+        <!-- Certificate Previews -->
+
+        <!-- PARTICIPATION CERTIFICATE -->
+        <div id="cert-participation">
+            <div class="certificate-frame" id="cert-frame-participation">
+                <div class="cert-ornament top-left">🧠</div>
+                <div class="cert-ornament bottom-right">⚕️</div>
+                <div style="position:relative; z-index:1;">
+                    <div class="cert-logo">🧠</div>
+                    <div class="cert-header">CERTIFICATE OF PARTICIPATION</div>
+                    <div class="cert-title">MED-AI Summit 2026</div>
+                    <div class="cert-subtitle">Innovation to Impact</div>
+                    <div class="cert-label">This is to certify that</div>
+                    <div class="cert-name" id="cert-p-name">Dr. Priya Sharma</div>
+                    <div style="font-size:0.9rem; color:var(--gray-600); margin-bottom:0.5rem;" id="cert-p-inst">VELS Medical College & Hospital</div>
+                    <div class="cert-body">
+                        has participated in <strong>MED-AI Summit 2026 — Innovation to Impact</strong>,
+                        an International Conference on Artificial Intelligence in Healthcare,
+                        held on <strong>26–27 June 2026</strong> at VELS Medical College & Hospital,
+                        Chennai, Tamil Nadu, India.
+                    </div>
+                    <div style="display:flex; gap:2rem; justify-content:center; margin-bottom:1rem; flex-wrap:wrap;">
+                        <div><span class="badge badge-success">Verified</span></div>
+                        <div><span class="badge badge-info" id="cert-p-sessions">8/10 Sessions</span></div>
+                        <div><span class="badge badge-gold">CME Credits: 10</span></div>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Conference Chair</div>
+                            <div class="title">MED-AI Summit 2026</div>
+                        </div>
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Dean</div>
+                            <div class="title">VELS Medical College & Hospital</div>
+                        </div>
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Vice Chancellor</div>
+                            <div class="title">VISTAS</div>
+                        </div>
+                    </div>
+                    <div class="cert-id" id="cert-p-id">MEDAI-2026-PART-0001</div>
+                    <div style="margin-top:1.5rem;">
+                        <div class="qr-code" style="width:80px; height:80px; margin:0 auto; border:1px solid var(--gray-200);">
+                            <div class="qr-pattern" id="cert-p-qr" style="width:60px; height:60px;"></div>
+                        </div>
+                        <p style="font-size:0.7rem; color:var(--gray-400); margin-top:0.3rem;">Verify at velsmedaicon.com/verify</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRESENTATION CERTIFICATE -->
+        <div id="cert-presentation" class="hidden">
+            <div class="certificate-frame" id="cert-frame-presentation">
+                <div class="cert-ornament top-left">🧠</div>
+                <div class="cert-ornament bottom-right">⚕️</div>
+                <div style="position:relative; z-index:1;">
+                    <div class="cert-logo">🎤</div>
+                    <div class="cert-header">CERTIFICATE OF PRESENTATION</div>
+                    <div class="cert-title">MED-AI Summit 2026</div>
+                    <div class="cert-subtitle">Innovation to Impact</div>
+                    <div class="cert-label">This is to certify that</div>
+                    <div class="cert-name" id="cert-pr-name">Dr. Priya Sharma</div>
+                    <div style="font-size:0.9rem; color:var(--gray-600); margin-bottom:0.5rem;" id="cert-pr-inst">VELS Medical College & Hospital</div>
+                    <div class="cert-body">
+                        has presented a research paper titled
+                        <br><strong style="color:var(--primary);" id="cert-pr-title">"Deep Learning-Based Detection of Diabetic Retinopathy Using Fundus Images"</strong><br>
+                        as an <strong id="cert-pr-type">Oral Presentation</strong> at
+                        <strong>MED-AI Summit 2026 — Innovation to Impact</strong>,
+                        held on <strong>26–27 June 2026</strong> at VELS Medical College & Hospital,
+                        Chennai, Tamil Nadu, India.
+                    </div>
+                    <div style="display:flex; gap:2rem; justify-content:center; margin-bottom:1rem; flex-wrap:wrap;">
+                        <div><span class="badge badge-success">Verified</span></div>
+                        <div><span class="badge badge-info" id="cert-pr-absid">ABS-0001</span></div>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Scientific Committee Chair</div>
+                            <div class="title">MED-AI Summit 2026</div>
+                        </div>
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Dean</div>
+                            <div class="title">VELS Medical College & Hospital</div>
+                        </div>
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Vice Chancellor</div>
+                            <div class="title">VISTAS</div>
+                        </div>
+                    </div>
+                    <div class="cert-id" id="cert-pr-id">MEDAI-2026-PRES-0001</div>
+                    <div style="margin-top:1.5rem;">
+                        <div class="qr-code" style="width:80px; height:80px; margin:0 auto; border:1px solid var(--gray-200);">
+                            <div class="qr-pattern" id="cert-pr-qr" style="width:60px; height:60px;"></div>
+                        </div>
+                        <p style="font-size:0.7rem; color:var(--gray-400); margin-top:0.3rem;">Verify at velsmedaicon.com/verify</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKSHOP CERTIFICATE -->
+        <div id="cert-workshop" class="hidden">
+            <div class="certificate-frame" id="cert-frame-workshop">
+                <div class="cert-ornament top-left">🧠</div>
+                <div class="cert-ornament bottom-right">⚕️</div>
+                <div style="position:relative; z-index:1;">
+                    <div class="cert-logo">🔬</div>
+                    <div class="cert-header">CERTIFICATE OF WORKSHOP COMPLETION</div>
+                    <div class="cert-title">MED-AI Summit 2026</div>
+                    <div class="cert-subtitle">Pre-Conference Workshop</div>
+                    <div class="cert-label">This is to certify that</div>
+                    <div class="cert-name" id="cert-w-name">Dr. Priya Sharma</div>
+                    <div style="font-size:0.9rem; color:var(--gray-600); margin-bottom:0.5rem;" id="cert-w-inst">VELS Medical College & Hospital</div>
+                    <div class="cert-body">
+                        has successfully completed the hands-on workshop
+                        <br><strong style="color:var(--primary);" id="cert-w-title">"Electrical Storm: Waves that Warn"</strong><br>
+                        Department of <strong id="cert-w-dept">General Medicine</strong>,
+                        held on <strong>25 June 2026</strong> as part of MED-AI Summit 2026,
+                        at VELS Medical College & Hospital, Chennai, Tamil Nadu, India.
+                    </div>
+                    <div class="cert-footer">
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Workshop Coordinator</div>
+                            <div class="title">Department of General Medicine</div>
+                        </div>
+                        <div class="cert-sign">
+                            <div class="line"></div>
+                            <div class="name">Dean</div>
+                            <div class="title">VELS Medical College & Hospital</div>
+                        </div>
+                    </div>
+                    <div class="cert-id" id="cert-w-id">MEDAI-2026-WS-0001</div>
+                    <div style="margin-top:1.5rem;">
+                        <div class="qr-code" style="width:80px; height:80px; margin:0 auto; border:1px solid var(--gray-200);">
+                            <div class="qr-pattern" id="cert-w-qr" style="width:60px; height:60px;"></div>
+                        </div>
+                        <p style="font-size:0.7rem; color:var(--gray-400); margin-top:0.3rem;">Verify at velsmedaicon.com/verify</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="text-center mt-3 no-print">
+            <div class="btn-group" style="justify-content:center;">
+                <button class="btn btn-primary btn-lg" onclick="window.print()">🖨️ Print Certificate</button>
+                <button class="btn btn-gold" onclick="downloadCert()">📥 Download as Image</button>
+                <a href="dashboard.html" class="btn btn-outline">← Dashboard</a>
+            </div>
+            <p class="text-sm text-muted mt-2">Certificates can be verified online at <strong>velsmedaicon.com/verify</strong> using the QR code or certificate ID</p>
+        </div>
+
+    </div>
+
+    <footer class="site-footer no-print">
+        <p>&copy; 2026 MED-AI Summit — VELS Medical College & Hospital | <a href="index.html">Home</a></p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+    let currentCertType = 'participation';
+
+    const workshopDetails = {
+        'electrical-storm': { title: 'Electrical Storm: Waves that Warn', dept: 'General Medicine' },
+        'bone-marrow': { title: 'Life at the Core: Exploring Bone Marrow', dept: 'Pathology' },
+        'suturing': { title: 'Precision in Every Stitch', dept: 'General Surgery' },
+        'nurture': { title: 'Nurture', dept: 'Obstetrics & Gynaecology' },
+        'pocus': { title: 'POCUS / Basics of Ventilators', dept: 'Anaesthesiology' },
+        'ent': { title: 'ENT Emergencies Made Easy', dept: 'Otorhinolaryngology' },
+        'murder-mystery': { title: 'Murder Mystery', dept: 'Forensic Medicine' }
+    };
+
+    function selectCertType(type) {
+        currentCertType = type;
+        document.querySelectorAll('.cert-type-card').forEach(c => c.classList.remove('active'));
+        document.getElementById('type-' + type).classList.add('active');
+        ['participation','presentation','workshop'].forEach(t => {
+            document.getElementById('cert-' + t).classList.toggle('hidden', t !== type);
+        });
+    }
+
+    function loadFullDemoForCert() {
+        saveDemoData({
+            registered: true,
+            regId: generateRegId(),
+            name: 'Dr. Priya Sharma',
+            firstName: 'Priya',
+            lastName: 'Sharma',
+            email: 'priya.sharma@velsmedical.edu',
+            phone: '+91 98765 43210',
+            institution: 'VELS Medical College & Hospital',
+            designation: 'Assistant Professor',
+            category: 'Faculty',
+            events: ['Conference (26–27 June)', 'Workshop: ⚡ Electrical Storm — General Medicine'],
+            workshopId: 'electrical-storm',
+            abstract: {
+                id: 'ABS-2761',
+                title: 'Deep Learning-Based Detection of Diabetic Retinopathy Using Fundus Images',
+                type: 'oral',
+                theme: 'AI-Driven Diagnostics',
+                authors: 'Dr. Priya Sharma, Dr. Arun Krishnan, Dr. Meena Raj',
+                status: 'accepted',
+                submittedAt: new Date('2026-04-01').toISOString()
+            },
+            attendance: {
+                'att-ws': '09:05', 'att-s1': '08:02', 'att-s2': '10:05',
+                'att-s3': '11:00', 'att-s4': '12:03', 'att-s5': '14:32',
+                'att-s6': '08:01', 'att-s7': '10:33'
+            }
+        });
+        location.reload();
+    }
+
+    function downloadCert() {
+        showToast('In a production app, this would generate a high-res PDF certificate. Use Print → Save as PDF for the demo.', 'info');
+        setTimeout(() => window.print(), 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const data = getDemoData();
+
+        // Count attendance
+        const attKeys = ['att-ws','att-s1','att-s2','att-s3','att-s4','att-s5','att-s6','att-s7','att-s8','att-s9'];
+        let attended = 0;
+        attKeys.forEach(k => { if (data.attendance && data.attendance[k]) attended++; });
+
+        if (attended >= 6) {
+            document.getElementById('is-eligible').style.display = 'flex';
+            document.getElementById('not-eligible').style.display = 'none';
+        } else {
+            document.getElementById('not-eligible').style.display = 'flex';
+            document.getElementById('is-eligible').style.display = 'none';
+        }
+
+        // Populate certificates
+        const name = data.name || 'Delegate Name';
+        const inst = data.institution || 'Institution';
+        const regId = data.regId || 'MEDAI-XXXX';
+
+        // Participation
+        document.getElementById('cert-p-name').textContent = name;
+        document.getElementById('cert-p-inst').textContent = inst;
+        document.getElementById('cert-p-sessions').textContent = `${attended}/10 Sessions`;
+        document.getElementById('cert-p-id').textContent = `MEDAI-2026-PART-${regId.slice(-4)}`;
+        generateQRPattern(document.getElementById('cert-p-qr'), 'CERT-PART-' + regId);
+
+        // Presentation
+        document.getElementById('cert-pr-name').textContent = name;
+        document.getElementById('cert-pr-inst').textContent = inst;
+        if (data.abstract) {
+            document.getElementById('cert-pr-title').textContent = `"${data.abstract.title}"`;
+            document.getElementById('cert-pr-type').textContent = data.abstract.type === 'oral' ? 'Oral Presentation' : 'E-Poster Presentation';
+            document.getElementById('cert-pr-absid').textContent = data.abstract.id;
+            document.getElementById('cert-pr-id').textContent = `MEDAI-2026-PRES-${data.abstract.id.slice(-4)}`;
+        }
+        generateQRPattern(document.getElementById('cert-pr-qr'), 'CERT-PRES-' + regId);
+
+        // Workshop
+        document.getElementById('cert-w-name').textContent = name;
+        document.getElementById('cert-w-inst').textContent = inst;
+        if (data.workshopId && workshopDetails[data.workshopId]) {
+            document.getElementById('cert-w-title').textContent = `"${workshopDetails[data.workshopId].title}"`;
+            document.getElementById('cert-w-dept').textContent = workshopDetails[data.workshopId].dept;
+        }
+        document.getElementById('cert-w-id').textContent = `MEDAI-2026-WS-${regId.slice(-4)}`;
+        generateQRPattern(document.getElementById('cert-w-qr'), 'CERT-WS-' + regId);
+    });
+</script>
+</body>
+</html>
